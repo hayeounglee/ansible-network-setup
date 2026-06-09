@@ -1,0 +1,10 @@
+---
+target_hostname: "ansible"
+network_interface: "eth0"
+boot_proto: "static"
+ip_address: "192.168.10.10"
+prefix: 24
+gateway: "192.168.10.2"
+dns_servers:
+  - "8.8.8.8"
+apply_network: true

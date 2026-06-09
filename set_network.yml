@@ -1,0 +1,23 @@
+---
+- name: Network Configuration
+  hosts: all
+  become: true
+  vars_files:
+    - vars/network_vars.yml
+
+  tasks:
+    - name: 호스트명 설정
+      hostname:
+        name: "{{ target_hostname }}"
+
+    - name: Static IP 설정
+      command: >
+        nmcli con mod "{{ network_interface }}"
+        ipv4.method manual
+        ipv4.addresses "{{ ip_address }}/{{ prefix }}"
+        ipv4.gateway "{{ gateway }}"
+        ipv4.dns "{{ dns_servers | join(',') }}"
+      when: boot_proto == "static"
+
+    - name: 인터페이스 활성화
+      command: nmcli con up "{{ network_interface }}"
